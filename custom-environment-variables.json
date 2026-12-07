@@ -1,0 +1,11 @@
+{
+  "botToken": "BOT_TOKEN",
+  "frontendEndpoint": "TELEGRAM_FRONTEND",
+  "webServerPort": "WEB_PORT",
+  "mongodb": {
+    "password": "DB_PASSWORD",
+    "username": "DB_USERNAME",
+    "host": "DB_HOST",
+    "db": "DB_NAME"
+  }
+}
