@@ -55,7 +55,7 @@ export default class WebAppServer {
       // format errors
       // console.log(err);
 
-      res.status(err.status || 500).json({
+            res.status(err.status || 500).json({
         message: err.message,
         errors: err.errors,
       })
@@ -64,7 +64,7 @@ export default class WebAppServer {
     // OpenAPI UI
     app.use("/api-documentation-ui", SwaggerUi.serve, SwaggerUi.setup(require(apiDocPath), {}))
 
-    this.server = app.listen(port, () => {
+    this.server = app.listen(port, "0.0.0.0", () => {
       console.log(`⚡️[server]: Server is running at http://localhost:${port}`)
       console.log(
         `⚡️[server]: Documentation available at http://localhost:${port}/api-documentation-ui`
