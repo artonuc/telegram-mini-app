@@ -1,3 +1,4 @@
+
 import { createBrowserRouter } from "react-router-dom"
 import { COIN_GAME, HOME, DICE_GAME } from "./paths"
 import PublicRoute from "./PublicRoute"
@@ -42,7 +43,7 @@ const Router = createBrowserRouter(
     },
   ],
   {
-    basename: "/telegram-mini-app/",
+    basename: "/",
   }
 )
 
