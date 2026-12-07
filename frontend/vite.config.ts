@@ -1,3 +1,4 @@
+
 /// <reference types="vitest" />
 import { defineConfig } from "vite"
 import { fileURLToPath, URL } from "url"
@@ -5,7 +6,7 @@ import react from "@vitejs/plugin-react"
 
 export default defineConfig({
   plugins: [react()],
-  base: "/telegram-mini-app/",
+  base: "/",
   server: {
     port: 4000,
     host: "0.0.0.0",
