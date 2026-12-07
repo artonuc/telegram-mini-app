@@ -1,9 +1,8 @@
-import { createContext, useContext, useEffect, useMemo, useState } from "react"
+
+import { createContext, useContext, useEffect, useState } from "react"
 import SuperFetch from "@infrastructure/superFetch"
-import { WebApp } from "@grammyjs/web-app"
-import { useLocation } from "react-router-dom"
-import Wallet from "@services/wallet"
 import { useCustomToast } from "@helpers/toastUtil"
+import Wallet from "@services/wallet"
 
 interface TelegramContextType {
   userData: WebAppInitData
@@ -25,27 +24,33 @@ interface TelegramProviderProps {
 }
 
 const TelegramContextProvider: React.FC<TelegramProviderProps> = ({ children }) => {
-  const emptyUserData: WebAppInitData = { hash: "", auth_date: 0 }
-  const [userData, setUserData] = useState<WebAppInitData>(emptyUserData)
+  const [userData, setUserData] = useState<WebAppInitData>({
+    hash: "",
+    auth_date: 0,
+  })
   const [balance, setBalance] = useState<number | null>(null)
-  const [hasExpanded, setHasExpanded] = useState<boolean>(false)
-
-  if (!hasExpanded && !window.Telegram.WebApp.isExpanded) {
-    setHasExpanded(true)
-    window.Telegram.WebApp.expand()
-  }
 
   const showToast = useCustomToast()
+
   const getBalance = async () => {
     const res = await Wallet.getBalance(showToast)
-    if (!res && res !== 0) return
+    if (res === null || res === undefined) return
     setBalance(res)
   }
 
   useEffect(() => {
-    WebApp.ready()
-    setUserData(WebApp.initDataUnsafe)
-    SuperFetch.setToken(WebApp.initData)
+    const telegram = window.Telegram?.WebApp
+
+    if (!telegram) return
+
+    telegram.ready()
+
+    if (!telegram.isExpanded) {
+      telegram.expand()
+    }
+
+    setUserData(telegram.initDataUnsafe)
+    SuperFetch.setToken(telegram.initData)
   }, [])
 
   return (
